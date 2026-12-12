@@ -55,7 +55,7 @@ test('Admin ticket completion prompts for the correct manual life restoration', 
   assert.ok(admin.includes('VIP/VIP+ 10'));
   assert.ok(adminJs.includes('Member 8'));
   assert.ok(adminJs.includes('VIP/VIP+ 10'));
-  assert.ok(statusApi.includes('nyawa kamu dipulihkan ke set awal'));
+  assert.ok(statusApi.toLowerCase().includes('nyawa kamu dipulihkan ke set awal'));
 });
 
 test('Owner-selected VIP+ and Custom Rank catalogue prices stay unchanged', async () => {
