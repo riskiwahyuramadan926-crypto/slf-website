@@ -29,7 +29,7 @@ test('VIP+ catalogue price and persisted D1 seed use the canonical amount', asyn
   assert.match(browserCatalog, /id: 'VIP_PLUS',[\s\S]*?price: 40000/);
   assert.match(serverCatalog, /VIP_PLUS:[\s\S]*?price: 40000/);
   assert.match(schema, /\['VIP_PLUS','VIP\+',40000/);
-  assert.match(schema, /UPDATE store_products SET price=40000 WHERE id='VIP_PLUS' AND price=55000/);
+  assert.match(schema, /UPDATE store_products SET price=40000 WHERE id='VIP_PLUS' AND price IN \\(45000,55000\\)/);
   assert.match(homepage, /Rp40\.000/);
   assert.doesNotMatch(schema, /DROP\s+TABLE/i);
 });
