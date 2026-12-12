@@ -31,7 +31,7 @@ test('One re-entry ticket restores rank starting lives instead of granting 3 or 
   const rules = await read('wiki/artikel/aturan-server.html');
   const homepage = await read('index.html');
 
-  for (const source of [catalog, browser, schema, form, ticket, lives, rules, homepage]) {
+  for (const source of [catalog, browser, form, ticket, lives, rules, homepage]) {
     assert.ok(
       source.includes('set awal') || source.includes('set awal rank') || source.includes('jumlah nyawa'),
       'Re-entry rule must describe restoration to the starting life count'
@@ -40,6 +40,11 @@ test('One re-entry ticket restores rank starting lives instead of granting 3 or 
     assert.ok(!source.includes('3 nyawa untuk Member'), 'Old Member ticket life grant must be removed');
   }
 
+  const seedStart = schema.indexOf('const products = [');
+  const seedEnd = schema.indexOf('\n      ];', seedStart);
+  const productSeeds = schema.slice(seedStart, seedEnd);
+  assert.ok(!productSeeds.includes('5 nyawa per tiket'));
+  assert.ok(!productSeeds.includes('3 nyawa untuk Member'));
   assert.ok(form.includes('Member 8'));
   assert.ok(ticket.includes('VIP/VIP+ 10'));
   assert.ok(lives.includes('Member 8'));
@@ -83,6 +88,8 @@ test('D1 re-entry product descriptions migrate only the untouched default rows',
   assert.ok(schema.includes("['REENTRY_1','Paket satu tiket masuk kembali']"));
   assert.ok(schema.includes("['REENTRY_2','Paket dua tiket masuk kembali']"));
   assert.ok(schema.includes("['REENTRY_3','Paket tiga tiket masuk kembali']"));
+  assert.ok(schema.includes("activeStep = 'catalog-vip-lives-v2'"));
+  assert.ok(schema.includes("WHERE id='VIP_PLUS' AND description=? AND note=?"));
   assert.ok(schema.includes('WHERE id=? AND description=? AND note=?'));
   assert.ok(schema.includes('Tiket diproses manual sesuai aturan season SLF.'));
   assert.ok(!/DROP\\s+TABLE/i.test(schema));
