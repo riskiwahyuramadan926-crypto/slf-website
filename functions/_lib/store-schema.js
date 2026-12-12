@@ -280,7 +280,7 @@ export async function ensureStoreSchema(db) {
       activeStep = 'seed-products';
       const now = new Date().toISOString();
       const products = [
-        ['VIP_PLUS','VIP+',55000,'Rank VIP+ permanen dengan fitur tambahan berlangganan 60 hari; fitur berhenti saat langganan berakhir, rank tetap','♜','Rank tetap + fitur berlangganan','Fitur tambahan VIP+ aktif selama langganan 60 hari: 20 chunk/2 claim, /shop jarak jauh, dan 5 nyawa per tiket re-entry. Saat langganan berakhir, rank VIP+ dan Custom Rank tetap permanen, tetapi fitur tambahan berhenti.'],
+        ['VIP_PLUS','VIP+',40000,'Rank VIP+ permanen dengan fitur tambahan berlangganan 60 hari; fitur berhenti saat langganan berakhir, rank tetap','♜','Rank tetap + fitur berlangganan','Fitur tambahan VIP+ aktif selama langganan 60 hari: 20 chunk/2 claim, /shop jarak jauh, dan 5 nyawa per tiket re-entry. Saat langganan berakhir, rank VIP+ dan Custom Rank tetap permanen, tetapi fitur tambahan berhenti.'],
         ['CUSTOM_RANK','Custom Rank',20000,'Rank dengan nama dan tampilan pilihan pembeli','✧','Personalisasi','Gaya final mengikuti kemampuan plugin dan format teks server SLF.'],
         ['REENTRY_1','Tiket Masuk Kembali · 1',15000,'Satu tiket re-entry memberi 3 nyawa untuk Member/VIP biasa atau 5 nyawa untuk VIP+ yang langganan fiturnya aktif. Maksimal total 3 tiket per pemain per season.','♥','Paket 1 tiket','Setiap tiket memberi 3 nyawa untuk Member/VIP biasa atau 5 nyawa untuk VIP+ dengan langganan fitur aktif. Batas total 3 tiket per pemain per season; pengajuan diproses manual oleh admin.'],
         ['REENTRY_2','Tiket Masuk Kembali · 2',28000,'Paket dua tiket re-entry; tiap tiket memberi 3 nyawa untuk Member/VIP biasa atau 5 nyawa untuk VIP+ dengan langganan aktif. Maksimal total 3 tiket per pemain per season.','♥','Paket 2 tiket','Paket 2 dihitung sebagai 2 tiket dalam batas maksimum 3 tiket per pemain per season. Jumlah nyawa mengikuti status langganan VIP+; pengajuan diproses manual.'],
@@ -296,6 +296,8 @@ export async function ensureStoreSchema(db) {
       await db.prepare(`UPDATE store_products SET description=?,tag=?,note=?,updated_at=?
         WHERE id='VIP_PLUS' AND (substr(description,1,length('Rank VIP+ dan Custom Rank permanen'))='Rank VIP+ dan Custom Rank permanen' OR substr(description,1,length('Rank VIP+ dengan fitur Custom Rank permanen'))='Rank VIP+ dengan fitur Custom Rank permanen' OR instr(note,'claim 15 chunk/3 claim')>0 OR (description='Rank VIP+ tetap dimiliki setelah langganan fitur berakhir; benefit aktif mengikuti masa langganan pada paket' AND substr(note,1,length('Saat langganan berakhir, rank VIP+ tetap ada'))='Saat langganan berakhir, rank VIP+ tetap ada'))`)
         .bind(vip[3],vip[5],vip[6],now).run();
+      activeStep = 'catalog-vip-price-v2';
+      await db.prepare("UPDATE store_products SET price=40000 WHERE id='VIP_PLUS' AND price=55000 AND (substr(description,1,length('Rank VIP+ permanen'))='Rank VIP+ permanen' OR instr(note,'20 chunk/2 claim')>0)").run();
       activeStep = 'catalog-reentry-1-migration';
       const ticket1 = products.find(p => p[0] === 'REENTRY_1');
       await db.prepare(`UPDATE store_products SET description=?,note=?,updated_at=?
