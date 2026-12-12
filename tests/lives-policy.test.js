@@ -12,26 +12,30 @@ test('Lives and Knock policy is documented consistently in the player guide and 
 
   for (const source of [lives, rules, beginner, home]) {
     assert.match(source, /Member[^<]{0,100}8 nyawa|8 nyawa[^<]{0,100}Member/i);
-    assert.match(source, /VIP(?:\+)?[^<]{0,100}10 nyawa|10 nyawa[^<]{0,100}VIP/i);
+    assert.match(source, /VIP(?:\\+)?[^<]{0,100}10 nyawa|10 nyawa[^<]{0,100}VIP/i);
   }
 
-  assert.match(lives, /Knock[\s\S]*?5 nyawa[\s\S]*?Mining Fatigue I[\s\S]*?Hunger I[\s\S]*?Slowness I/i);
+  assert.match(lives, /Knock[\\s\\S]*?5 nyawa[\\s\\S]*?Mining Fatigue I[\\s\\S]*?Hunger I[\\s\\S]*?Slowness I/i);
   assert.match(lives, /tidak dapat berpindah zona|tidak bisa berpindah zona/i);
-  assert.match(rules, /Knock[\s\S]*?Mining Fatigue I[\s\S]*?Hunger I[\s\S]*?Slowness I/i);
+  assert.match(rules, /Knock[\\s\\S]*?Mining Fatigue I[\\s\\S]*?Hunger I[\\s\\S]*?Slowness I/i);
 });
 
-test('VIP+ catalogue price and persisted D1 seed use the canonical amount', async () => {
+test('VIP+ and Custom Rank catalogue prices match the current SLF D1 catalogue', async () => {
   const browserCatalog = await read('assets/js/store-config.js');
   const serverCatalog = await read('functions/_lib/catalog.js');
   const schema = await read('functions/_lib/store-schema.js');
   const homepage = await read('index.html');
 
-  assert.match(browserCatalog, /id: 'VIP_PLUS',[\s\S]*?price: 40000/);
-  assert.match(serverCatalog, /VIP_PLUS:[\s\S]*?price: 40000/);
-  assert.match(schema, /\['VIP_PLUS','VIP\+',40000/);
-  assert.match(schema, /UPDATE store_products SET price=40000 WHERE id='VIP_PLUS' AND price IN \(45000,55000\)/);
-  assert.match(homepage, /Rp40\.000/);
-  assert.doesNotMatch(schema, /DROP\s+TABLE/i);
+  assert.match(browserCatalog, /id: 'VIP_PLUS',[\\s\\S]*?price: 45000/);
+  assert.match(browserCatalog, /id: 'CUSTOM_RANK',[\\s\\S]*?price: 7500/);
+  assert.match(serverCatalog, /VIP_PLUS:[\\s\\S]*?price: 45000/);
+  assert.match(serverCatalog, /CUSTOM_RANK:[\\s\\S]*?price: 7500/);
+  assert.match(schema, /\\['VIP_PLUS','VIP\\+',45000/);
+  assert.match(schema, /\\['CUSTOM_RANK','Custom Rank',7500/);
+  assert.doesNotMatch(schema, /catalog-vip-price-v2|UPDATE store_products SET price=/);
+  assert.match(homepage, /Rp45\\.000/);
+  assert.match(homepage, /Rp7\\.500/);
+  assert.doesNotMatch(schema, /DROP\\s+TABLE/i);
 });
 
 test('D1 Wiki book summaries are migrated safely without overwriting edited article bodies', async () => {
@@ -42,5 +46,5 @@ test('D1 Wiki book summaries are migrated safely without overwriting edited arti
   assert.match(schema, /legacy-nyawa-reentry/);
   assert.match(schema, /legacy-aturan-server/);
   assert.match(schema, /UPDATE wiki_chapters SET summary/);
-  assert.doesNotMatch(schema, /DROP\s+TABLE/i);
+  assert.doesNotMatch(schema, /DROP\\s+TABLE/i);
 });
