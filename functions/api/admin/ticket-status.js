@@ -84,7 +84,7 @@ export async function onRequestPost({ request, env }) {
     try {
       ticketReviewLink = await ensureTicketReviewLink(env.DB, row, new URL(request.url).origin, env);
       const message = 'Halo ' + row.minecraft_name + ', penggunaan tiket ' + row.id +
-        ' telah selesai diproses. Selamat bermain kembali!\nMohon nilai layanan pemakaian tiket dan bantuan Admin SLF melalui link terpisah berikut:\n' + ticketReviewLink;
+        ' telah selesai diproses. Nyawa kamu sudah dipulihkan ke set awal sesuai rank (Member 8 atau VIP/VIP+ 10). Selamat bermain kembali!\nMohon nilai layanan pemakaian tiket dan bantuan Admin SLF melalui link terpisah berikut:\n' + ticketReviewLink;
       whatsappUrl = buildWhatsAppUrl(row.whatsapp, message);
       if (!whatsappUrl) throw new Error('Nomor WhatsApp member tidak valid.');
     } catch (error) {
