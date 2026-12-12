@@ -296,6 +296,14 @@ export async function ensureStoreSchema(db) {
       await db.prepare(`UPDATE store_products SET description=?,tag=?,note=?,updated_at=?
         WHERE id='VIP_PLUS' AND (substr(description,1,length('Rank VIP+ dan Custom Rank permanen'))='Rank VIP+ dan Custom Rank permanen' OR substr(description,1,length('Rank VIP+ dengan fitur Custom Rank permanen'))='Rank VIP+ dengan fitur Custom Rank permanen' OR instr(note,'claim 15 chunk/3 claim')>0 OR (description='Rank VIP+ tetap dimiliki setelah langganan fitur berakhir; benefit aktif mengikuti masa langganan pada paket' AND substr(note,1,length('Saat langganan berakhir, rank VIP+ tetap ada'))='Saat langganan berakhir, rank VIP+ tetap ada'))`)
         .bind(vip[3],vip[5],vip[6],now).run();
+      // Remove the obsolete per-ticket life benefit only from the untouched deployed VIP+ default note.
+      activeStep = 'catalog-vip-lives-v2';
+      const vipLifeProduct = products.find(p => p[0] === 'VIP_PLUS');
+      await db.prepare("UPDATE store_products SET note=?,updated_at=? WHERE id='VIP_PLUS' AND description=? AND note=?")
+        .bind(vipLifeProduct[6],now,
+          'Rank VIP+ permanen dengan fitur tambahan berlangganan 60 hari; fitur berhenti saat langganan berakhir, rank tetap',
+          'Fitur tambahan VIP+ aktif selama langganan 60 hari: 20 chunk/2 claim, /shop jarak jauh, dan 5 nyawa per tiket re-entry. Saat langganan berakhir, rank VIP+ dan Custom Rank tetap permanen, tetapi fitur tambahan berhenti.')
+        .run();
       activeStep = 'catalog-reentry-1-migration';
       const ticket1 = products.find(p => p[0] === 'REENTRY_1');
       await db.prepare(`UPDATE store_products SET description=?,note=?,updated_at=?
