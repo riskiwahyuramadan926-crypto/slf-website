@@ -1,10 +1,10 @@
 // Server-side catalog and pricing. The D1 catalog is authoritative after schema initialization.
 export const PRODUCTS = {
-  VIP_PLUS: { name: 'VIP+', price: 55000, description: 'Rank VIP+ dan Custom Rank permanen; benefit tambahan aktif selama langganan VIP+ berlaku. Saat langganan habis, rank tetap ada tetapi fiturnya berhenti.' },
-  CUSTOM_RANK: { name: 'Custom Rank', price: 20000, description: 'Rank dengan nama dan tampilan pilihan pembeli' },
-  REENTRY_1: { name: 'Tiket Masuk Kembali · 1', price: 15000, description: 'Satu tiket re-entry: 3 nyawa untuk Member/VIP biasa atau 5 nyawa untuk VIP+ dengan langganan aktif.' },
-  REENTRY_2: { name: 'Tiket Masuk Kembali · 2', price: 28000, description: 'Paket dua tiket re-entry; tiap tiket memberi 3 nyawa untuk Member/VIP biasa atau 5 nyawa untuk VIP+ dengan langganan aktif.' },
-  REENTRY_3: { name: 'Tiket Masuk Kembali · 3', price: 35000, description: 'Paket tiga tiket re-entry; tiap tiket memberi 3 nyawa untuk Member/VIP biasa atau 5 nyawa untuk VIP+ dengan langganan aktif.' }
+  VIP_PLUS: { name: 'VIP+', price: 45000, description: 'Rank VIP+ dan Custom Rank permanen. Pemain VIP+ mendapat 10 nyawa awal; benefit tambahan aktif selama langganan VIP+ berlaku. Saat langganan habis, rank tetap ada tetapi fitur tambahannya berhenti.' },
+  CUSTOM_RANK: { name: 'Custom Rank', price: 7500, description: 'Rank dengan nama dan tampilan pilihan pembeli' },
+  REENTRY_1: { name: 'Tiket Masuk Kembali · 1', price: 15000, description: 'Satu tiket re-entry memulihkan jumlah nyawa ke set awal sesuai rank: Member 8 nyawa, VIP/VIP+ 10 nyawa.' },
+  REENTRY_2: { name: 'Tiket Masuk Kembali · 2', price: 28000, description: 'Paket dua tiket re-entry; setiap tiket memulihkan jumlah nyawa ke set awal rank: Member 8 nyawa, VIP/VIP+ 10 nyawa.' },
+  REENTRY_3: { name: 'Tiket Masuk Kembali · 3', price: 35000, description: 'Paket tiga tiket re-entry; setiap tiket memulihkan jumlah nyawa ke set awal rank: Member 8 nyawa, VIP/VIP+ 10 nyawa.' },
 };
 export const RANK_COLORS = new Set(['#FFFFFF','#FF5555','#FFAA00','#FFFF55','#55FF55','#55FFFF','#5555FF','#AA00AA','#FF55FF','#B98CF4','#E8C47C']);
 export const RANK_STYLES = new Set(['normal','bold','italic','bold_italic']);
@@ -14,9 +14,9 @@ export async function calculatePrice(productId, promoCode, env) {
   if (!productRow) throw new Error('Produk tidak dikenal atau sedang tidak tersedia.');
   const descriptionOverrides = {
     VIP_PLUS: 'Rank VIP+ dan Custom Rank permanen. Benefit tambahan hanya aktif selama langganan VIP+ berlaku; setelah langganan habis, rank tetap tetapi fitur tambahan berhenti.',
-    REENTRY_1: 'Satu tiket re-entry: 3 nyawa untuk Member/VIP biasa atau 5 nyawa untuk VIP+ dengan langganan aktif.',
-    REENTRY_2: 'Paket dua tiket re-entry; tiap tiket memberi 3 nyawa untuk Member/VIP biasa atau 5 nyawa untuk VIP+ dengan langganan aktif.',
-    REENTRY_3: 'Paket tiga tiket re-entry; tiap tiket memberi 3 nyawa untuk Member/VIP biasa atau 5 nyawa untuk VIP+ dengan langganan aktif.'
+    REENTRY_1: 'Satu tiket re-entry memulihkan jumlah nyawa ke set awal sesuai rank: Member 8 nyawa, VIP/VIP+ 10 nyawa.',
+    REENTRY_2: 'Paket dua tiket re-entry; setiap tiket memulihkan jumlah nyawa ke set awal rank: Member 8 nyawa, VIP/VIP+ 10 nyawa.',
+    REENTRY_3: 'Paket tiga tiket re-entry; setiap tiket memulihkan jumlah nyawa ke set awal rank: Member 8 nyawa, VIP/VIP+ 10 nyawa.',
   };
   const product = {
     id: productRow.id,

@@ -374,9 +374,11 @@
         });
         actions.append(accept);
       } else if(t.status==='ACTIVE'&&t.submitted_at){
+        const restoreNote=document.createElement('p');restoreNote.className='admin-muted';restoreNote.textContent='Sebelum menandai Selesai, pulihkan total nyawa di server Minecraft ke set awal rank: Member 8 nyawa; VIP/VIP+ 10 nyawa. Website hanya mencatat status tiket.';
+        card.append(restoreNote);
         const done=document.createElement('button');done.type='button';done.className='btn btn-gold';done.textContent='Selesai';
         done.addEventListener('click',async()=>{
-          if(!confirm('Penggunaan tiket '+t.id+' sudah benar-benar selesai diproses?'))return;
+          if(!confirm('Selesaikan tiket '+t.id+'? Pastikan nyawa sudah dipulihkan di server ke set awal rank: Member 8; VIP/VIP+ 10.'))return;
           done.disabled=true;
           try{
             const result=await api('/api/admin/ticket-status',{method:'POST',body:JSON.stringify({ticketId:t.id,status:'COMPLETED'})});

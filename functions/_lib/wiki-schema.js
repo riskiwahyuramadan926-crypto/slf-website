@@ -13,7 +13,7 @@ const categories = [
 const articles = [
   ['legacy-mulai-bermain','cat-pemula','Mulai Bermain di SLF','mulai-bermain','Persiapan sebelum masuk, mengenal lobby, dan langkah pertama di frontier.','/wiki/artikel/mulai-bermain.html','✦',1],
   ['legacy-aturan-server','cat-server','Peraturan Server & Gameplay','aturan-server','Rules lengkap: zona, PvP, nyawa, re-entry, claim, perjalanan, ekonomi, dan sanksi.','/wiki/artikel/aturan-server.html','⚔',1],
-  ['legacy-nyawa-reentry','cat-server','Sistem Nyawa dan Re-entry','nyawa-reentry','Maksimal 3 tiket per pemain per season; pelajari perbedaan nyawa Member/VIP dan VIP+ aktif.','/wiki/artikel/nyawa-reentry.html','♥',2],
+  ['legacy-nyawa-reentry','cat-server','Sistem Nyawa dan Re-entry','nyawa-reentry','Nyawa awal Member 8; VIP/VIP+ 10. Knock aktif pada 5 nyawa atau kurang dan membatasi perpindahan zona.','/wiki/artikel/nyawa-reentry.html','♥',2],
   ['legacy-pvp-coliseum','cat-server','PvP dan Coliseum','pvp-coliseum','Perbedaan zona PvP, pertarungan, dan duel di area khusus.','/wiki/artikel/pvp-coliseum.html','⚔',3],
   ['legacy-claim-tanah','cat-server','Claim Tanah dan Perlindungan','claim-tanah','Batas claim Member/VIP dan VIP+ serta cara melindungi bangunan.','/wiki/artikel/claim-tanah.html','▦',4],
   ['legacy-perjalanan-waystone','cat-server','Perjalanan dan Waystone','perjalanan-waystone','Panduan berpindah wilayah tanpa mengandalkan teleport command bebas.','/wiki/artikel/perjalanan-waystone.html','⌖',5],
@@ -108,6 +108,20 @@ export async function ensureWikiSchema(db) {
           ]);
         } catch(error) {
           throw new Error('SLF_WIKI_STEP:migrate-books-chapters:'+String(error?.message||error).slice(0,180));
+        }
+      }
+      const livesPolicyMigration = await db.prepare("SELECT id FROM wiki_migrations WHERE id='lives-knock-v2'").first();
+      if (!livesPolicyMigration) {
+        try {
+          await db.batch([
+            db.prepare("UPDATE wiki_chapters SET summary=? WHERE id='legacy-nyawa-reentry' AND summary=?")
+              .bind('Nyawa awal Member 8; VIP/VIP+ 10. Knock aktif pada 5 nyawa atau kurang dan membatasi perpindahan zona.', 'Maksimal 3 tiket per pemain per season; pelajari perbedaan nyawa Member/VIP dan VIP+ aktif.'),
+            db.prepare("UPDATE wiki_articles SET summary=? WHERE id='legacy-nyawa-reentry' AND summary=?")
+              .bind('Nyawa awal Member 8; VIP/VIP+ 10. Knock aktif pada 5 nyawa atau kurang dan membatasi perpindahan zona.', 'Maksimal 3 tiket per pemain per season; pelajari perbedaan nyawa Member/VIP dan VIP+ aktif.'),
+            db.prepare("INSERT OR IGNORE INTO wiki_migrations (id,applied_at) VALUES ('lives-knock-v2',?)").bind(now)
+          ]);
+        } catch (error) {
+          throw new Error('SLF_WIKI_STEP:lives-knock-v2:' + String(error?.message || error).slice(0,180));
         }
       }
     })();
