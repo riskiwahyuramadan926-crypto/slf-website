@@ -280,7 +280,7 @@ export async function ensureStoreSchema(db) {
       activeStep = 'seed-products';
       const now = new Date().toISOString();
       const products = [
-        ['VIP_PLUS','VIP+',45000,'Rank VIP+ permanen dengan fitur tambahan berlangganan 60 hari; fitur berhenti saat langganan berakhir, rank tetap','♜','Rank tetap + fitur berlangganan','Fitur tambahan VIP+ aktif selama langganan 60 hari: 20 chunk/2 claim, /shop jarak jauh, dan 5 nyawa per tiket re-entry. Nyawa awal VIP+ adalah 10. Saat langganan berakhir, rank VIP+ dan Custom Rank tetap permanen, tetapi fitur tambahan berhenti.'],
+        ['VIP_PLUS','VIP+',45000,'Rank VIP+ permanen dengan fitur tambahan berlangganan 60 hari; fitur berhenti saat langganan berakhir, rank tetap','♜','Rank tetap + fitur berlangganan','Fitur tambahan VIP+ aktif selama langganan 60 hari: 20 chunk/2 claim dan /shop jarak jauh. Nyawa awal VIP+ adalah 10; tiket re-entry memulihkan ke set awal rank. Saat langganan berakhir, rank VIP+ dan Custom Rank tetap permanen, tetapi fitur tambahan berhenti.'],
         ['CUSTOM_RANK','Custom Rank',7500,'Rank dengan nama dan tampilan pilihan pembeli','✧','Personalisasi','Gaya final mengikuti kemampuan plugin dan format teks server SLF.'],
         ['REENTRY_1','Tiket Masuk Kembali · 1',15000,'Satu tiket memulihkan jumlah nyawa ke set awal sesuai rank: Member 8 nyawa, VIP/VIP+ 10 nyawa. Maksimal total 3 tiket per pemain per season.','♥','Paket 1 tiket','Satu tiket = satu kali pemulihan penuh ke set awal rank (Member 8; VIP/VIP+ 10), bukan penambahan nyawa. Batas 3 tiket per pemain per season; pengajuan diproses manual oleh admin.'],
         ['REENTRY_2','Tiket Masuk Kembali · 2',28000,'Paket dua tiket re-entry; setiap tiket memulihkan jumlah nyawa ke set awal rank: Member 8 nyawa, VIP/VIP+ 10 nyawa. Maksimal total 3 tiket per pemain per season.','♥','Paket 2 tiket','Paket 2 dihitung sebagai 2 kali pemulihan ke set awal rank (Member 8; VIP/VIP+ 10) dalam batas 3 tiket per pemain per season; diproses manual oleh admin.'],
@@ -318,7 +318,7 @@ export async function ensureStoreSchema(db) {
       const ticket3 = products.find(p => p[0] === 'REENTRY_3');
       await db.prepare(`UPDATE store_products SET description=?,note=?,updated_at=?
         WHERE id='REENTRY_3'
-          AND instr(description,'Paket tiga tiket re-entry; tiap tiket memberi 3 nyawa')=0
+          AND instr(description,'Paket tiga tiket re-entry; tiap tiket memberi')=0
           AND instr(note,'3 tiket per pemain per season')=0
           AND substr(description,1,length('Paket tiga tiket re-entry'))='Paket tiga tiket re-entry'
           AND substr(note,1,length('Setiap tiket'))='Setiap tiket'`)
