@@ -55,7 +55,7 @@ test('Admin ticket completion prompts for the correct manual life restoration', 
   assert.ok(admin.includes('VIP/VIP+ 10'));
   assert.ok(adminJs.includes('Member 8'));
   assert.ok(adminJs.includes('VIP/VIP+ 10'));
-  assert.ok(statusApi.toLowerCase().includes('nyawa kamu dipulihkan ke set awal'));
+  assert.ok(statusApi.toLowerCase().includes('nyawa kamu sudah dipulihkan ke set awal'));
 });
 
 test('Owner-selected VIP+ and Custom Rank catalogue prices stay unchanged', async () => {
@@ -80,9 +80,10 @@ test('D1 re-entry product descriptions migrate only the untouched default rows',
   const schema = await read('functions/_lib/store-schema.js');
 
   assert.ok(schema.includes('reentry-start-lives-v2'));
-  assert.ok(schema.includes("description='Paket satu tiket masuk kembali'"));
-  assert.ok(schema.includes("description='Paket dua tiket masuk kembali'"));
-  assert.ok(schema.includes("description='Paket tiga tiket masuk kembali'"));
+  assert.ok(schema.includes("['REENTRY_1','Paket satu tiket masuk kembali']"));
+  assert.ok(schema.includes("['REENTRY_2','Paket dua tiket masuk kembali']"));
+  assert.ok(schema.includes("['REENTRY_3','Paket tiga tiket masuk kembali']"));
+  assert.ok(schema.includes('WHERE id=? AND description=? AND note=?'));
   assert.ok(schema.includes('Tiket diproses manual sesuai aturan season SLF.'));
   assert.ok(!/DROP\\s+TABLE/i.test(schema));
 });
