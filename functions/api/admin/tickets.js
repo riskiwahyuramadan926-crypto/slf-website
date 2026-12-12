@@ -29,7 +29,7 @@ export async function onRequestGet({ request, env }) {
       const links = await getLinks(ticket);
       const ticketLink = links.ticket_links.find(item => item.id === String(ticket.id))?.url || '';
       const acceptanceMessage = 'Halo ' + ticket.minecraft_name + ', pengajuan tiket ' + ticket.id + ' kamu sudah kami terima!\nHarap segera login sekarang dan tunggu di lobby, lalu nantikan instruksi selanjutnya dari Admin.\nLink tiket pribadi:\n' + ticketLink;
-      const reviewMessage = 'Halo ' + ticket.minecraft_name + ', penggunaan tiket ' + ticket.id + ' telah selesai diproses. Selamat bermain kembali!\nJangan lupa berikan ulasan layanan kami di sini:\n' + links.review_link;
+      const reviewMessage = 'Halo ' + ticket.minecraft_name + ', penggunaan tiket ' + ticket.id + ' telah selesai diproses. Nyawa sudah dipulihkan ke set awal sesuai rank (Member 8 atau VIP/VIP+ 10). Selamat bermain kembali!\nJangan lupa berikan ulasan layanan kami di sini:\n' + links.review_link;
       const needsAcceptanceFallback = ticket.status === 'PENDING' || (ticket.status === 'ACTIVE' && Boolean(ticket.submitted_at));
       return {
         id: ticket.id,
