@@ -297,7 +297,7 @@ export async function ensureStoreSchema(db) {
         WHERE id='VIP_PLUS' AND (substr(description,1,length('Rank VIP+ dan Custom Rank permanen'))='Rank VIP+ dan Custom Rank permanen' OR substr(description,1,length('Rank VIP+ dengan fitur Custom Rank permanen'))='Rank VIP+ dengan fitur Custom Rank permanen' OR instr(note,'claim 15 chunk/3 claim')>0 OR (description='Rank VIP+ tetap dimiliki setelah langganan fitur berakhir; benefit aktif mengikuti masa langganan pada paket' AND substr(note,1,length('Saat langganan berakhir, rank VIP+ tetap ada'))='Saat langganan berakhir, rank VIP+ tetap ada'))`)
         .bind(vip[3],vip[5],vip[6],now).run();
       activeStep = 'catalog-vip-price-v2';
-      await db.prepare("UPDATE store_products SET price=40000 WHERE id='VIP_PLUS' AND price=55000 AND (substr(description,1,length('Rank VIP+ permanen'))='Rank VIP+ permanen' OR instr(note,'20 chunk/2 claim')>0)").run();
+      await db.prepare("UPDATE store_products SET price=40000 WHERE id='VIP_PLUS' AND price IN (45000,55000) AND (substr(description,1,length('Rank VIP+ permanen'))='Rank VIP+ permanen' OR instr(note,'20 chunk/2 claim')>0)").run();
       activeStep = 'catalog-reentry-1-migration';
       const ticket1 = products.find(p => p[0] === 'REENTRY_1');
       await db.prepare(`UPDATE store_products SET description=?,note=?,updated_at=?
